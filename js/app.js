@@ -30,14 +30,15 @@ if (hamburger && navLinks) {
 // Counter animation on scroll
 function animateCounter(el) {
   const target = parseInt(el.dataset.target, 10);
+  if (isNaN(target)) return;
   const duration = 1500;
-  const step = target / (duration / 16);
-  let current = 0;
+  let start = null;
 
-  const tick = () => {
-    current = Math.min(current + step, target);
-    el.textContent = Math.floor(current);
-    if (current < target) requestAnimationFrame(tick);
+  const tick = (ts) => {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    el.textContent = Math.floor(progress * target);
+    if (progress < 1) requestAnimationFrame(tick);
   };
 
   requestAnimationFrame(tick);
