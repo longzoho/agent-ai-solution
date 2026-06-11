@@ -396,6 +396,12 @@ body {
 
 .btn-full { width: 100%; padding: 14px; font-size: 15px; }
 
+.btn:focus-visible,
+.hamburger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* --- Hamburger --- */
 .hamburger {
   display: none;
