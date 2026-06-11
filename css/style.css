@@ -265,10 +265,14 @@ textarea {
   --neu-raised-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
   --neu-inset: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
   --neu-inset-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+  --neu-raised-hover: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+  --neu-raised-hover-sm: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
   --transition: 0.25s ease;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: 80px; }
 
 body {
   background: var(--bg);
@@ -509,11 +513,12 @@ body {
   background: var(--bg);
   border-radius: var(--radius-lg);
   padding: 32px 24px;
+  box-shadow: var(--neu-raised);
   transition: box-shadow var(--transition), transform var(--transition);
 }
 
 .card:hover {
-  box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+  box-shadow: var(--neu-raised-hover);
   transform: translateY(-4px);
 }
 
@@ -522,6 +527,7 @@ body {
   height: 52px;
   border-radius: var(--radius-sm);
   background: var(--bg);
+  box-shadow: var(--neu-inset-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -557,11 +563,12 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 16px;
+  box-shadow: var(--neu-raised);
   transition: box-shadow var(--transition);
 }
 
 .why-item:hover {
-  box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+  box-shadow: var(--neu-raised-hover-sm);
 }
 
 .why-icon {
@@ -569,6 +576,7 @@ body {
   height: 44px;
   border-radius: 10px;
   background: var(--bg);
+  box-shadow: var(--neu-inset-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -593,7 +601,7 @@ body {
 /* --- Process --- */
 .process-steps {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
 
@@ -603,11 +611,12 @@ body {
   border-radius: var(--radius-md);
   padding: 24px 18px;
   text-align: center;
+  box-shadow: var(--neu-raised);
   transition: box-shadow var(--transition), transform var(--transition);
 }
 
 .process-step:hover {
-  box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+  box-shadow: var(--neu-raised-hover-sm);
   transform: translateY(-3px);
 }
 
@@ -616,6 +625,7 @@ body {
   height: 48px;
   border-radius: var(--radius-sm);
   background: var(--bg);
+  box-shadow: var(--neu-inset-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -648,6 +658,5 @@ body {
 .process-arrow {
   font-size: 20px;
   color: var(--text-muted);
-  padding-top: 40px;
   flex-shrink: 0;
 }
