@@ -57,3 +57,50 @@ if (statNumbers.length) {
 
   statNumbers.forEach(el => counterObserver.observe(el));
 }
+
+// Contact form validation
+const contactForm = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+
+if (contactForm) {
+  function showError(inputId, errorId, message) {
+    document.getElementById(inputId).style.boxShadow =
+      'inset 4px 4px 8px #e8c0c0, inset -4px -4px 8px #fff0f0';
+    document.getElementById(errorId).textContent = message;
+  }
+
+  function clearError(inputId, errorId) {
+    document.getElementById(inputId).style.boxShadow = '';
+    document.getElementById(errorId).textContent = '';
+  }
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const name = document.getElementById('name').value.trim();
+    const contactInfo = document.getElementById('contact-info').value.trim();
+
+    clearError('name', 'nameError');
+    clearError('contact-info', 'contactError');
+
+    if (!name) {
+      showError('name', 'nameError', 'Vui lòng nhập họ và tên.');
+      valid = false;
+    }
+
+    if (!contactInfo) {
+      showError('contact-info', 'contactError', 'Vui lòng nhập email hoặc số điện thoại.');
+      valid = false;
+    } else if (!/^[\w.+-]+@[\w-]+\.[a-z]{2,}$/i.test(contactInfo) && !/^[0-9\s\-+()]{8,15}$/.test(contactInfo)) {
+      showError('contact-info', 'contactError', 'Email hoặc số điện thoại không hợp lệ.');
+      valid = false;
+    }
+
+    if (valid) {
+      contactForm.reset();
+      formSuccess.classList.remove('hidden');
+      setTimeout(() => formSuccess.classList.add('hidden'), 5000);
+    }
+  });
+}
