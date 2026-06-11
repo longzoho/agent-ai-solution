@@ -855,9 +855,8 @@ body {
   .process-arrow {
     text-align: center;
     font-size: 16px;
+    line-height: 1;
     transform: rotate(90deg);
-    display: inline-block;
-    width: 100%;
   }
 
   .stats-grid { grid-template-columns: 1fr; gap: 16px; max-width: 300px; }
@@ -865,4 +864,6 @@ body {
   .contact-form { padding: 24px 18px; }
 
   .footer-inner { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+
+  html { scroll-padding-top: 70px; }
 }

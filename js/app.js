@@ -17,7 +17,6 @@ if (hamburger && navLinks) {
     hamburger.setAttribute('aria-expanded', isOpen);
   });
 
-  // Close menu when a nav link is clicked
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       hamburger.classList.remove('open');
@@ -35,7 +34,7 @@ function animateCounter(el) {
   let start = null;
 
   const tick = (ts) => {
-    if (!start) start = ts;
+    if (start === null) start = ts;
     const progress = Math.min((ts - start) / duration, 1);
     el.textContent = Math.floor(progress * target);
     if (progress < 1) requestAnimationFrame(tick);
@@ -63,6 +62,7 @@ const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
   const formSuccess = document.getElementById('formSuccess');
+  let successTimer = null;
 
   const showError = (inputId, errorId, message) => {
     const input = document.getElementById(inputId);
@@ -96,7 +96,10 @@ if (contactForm) {
     if (!contactInfo) {
       showError('contact-info', 'contactError', 'Vui lòng nhập email hoặc số điện thoại.');
       valid = false;
-    } else if (!/^[\w.+-]+@([\w-]+\.)+[a-z]{2,}$/i.test(contactInfo) && !/^[0-9\s\-+()]{9,15}$/.test(contactInfo)) {
+    } else if (
+      !/^[\w.+-]+@([\w-]+\.)+[a-z]{2,}$/i.test(contactInfo) &&
+      !/^[+]?[\d\s\-()]{9,15}$/.test(contactInfo)
+    ) {
       showError('contact-info', 'contactError', 'Email hoặc số điện thoại không hợp lệ.');
       valid = false;
     }
@@ -104,8 +107,9 @@ if (contactForm) {
     if (valid) {
       contactForm.reset();
       if (formSuccess) {
+        clearTimeout(successTimer);
         formSuccess.classList.remove('hidden');
-        setTimeout(() => formSuccess.classList.add('hidden'), 5000);
+        successTimer = setTimeout(() => formSuccess.classList.add('hidden'), 5000);
       }
     }
   });
@@ -116,9 +120,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', (e) => {
     const href = anchor.getAttribute('href');
     if (!href || href === '#') return;
+    e.preventDefault();
     const target = document.querySelector(href);
     if (!target) return;
-    e.preventDefault();
     const navHeight = navbar ? navbar.offsetHeight + 20 : 80;
     const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
     window.scrollTo({ top, behavior: 'smooth' });
