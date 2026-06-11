@@ -387,6 +387,11 @@ body {
   transform: translateY(-1px);
 }
 
+.btn-ghost:active {
+  box-shadow: var(--neu-inset-sm);
+  transform: translateY(0);
+}
+
 .btn-sm { padding: 7px 16px; font-size: 13px; }
 
 .btn-full { width: 100%; padding: 14px; font-size: 15px; }
