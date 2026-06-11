@@ -180,21 +180,21 @@
       <form class="contact-form neu-raised" id="contactForm" novalidate>
         <div class="form-group">
           <label class="form-label" for="name">Họ và tên <span class="required">*</span></label>
-          <input class="form-input neu-inset" type="text" id="name" name="name" placeholder="Nguyễn Văn A" required>
-          <span class="form-error" id="nameError"></span>
+          <input class="form-input neu-inset" type="text" id="name" name="name" placeholder="Nguyễn Văn A" required aria-describedby="nameError">
+          <span class="form-error" id="nameError" aria-live="polite"></span>
         </div>
         <div class="form-group">
           <label class="form-label" for="contact-info">Email / Số điện thoại <span class="required">*</span></label>
-          <input class="form-input neu-inset" type="text" id="contact-info" name="contactInfo" placeholder="email@company.com hoặc 0901 234 567" required>
-          <span class="form-error" id="contactError"></span>
+          <input class="form-input neu-inset" type="text" id="contact-info" name="contactInfo" placeholder="email@company.com hoặc 0901 234 567" required aria-describedby="contactError">
+          <span class="form-error" id="contactError" aria-live="polite"></span>
         </div>
         <div class="form-group">
           <label class="form-label" for="message">Nhu cầu của bạn</label>
           <textarea class="form-input neu-inset form-textarea" id="message" name="message" placeholder="Mô tả ngắn về bài toán hoặc nhu cầu của doanh nghiệp bạn..."></textarea>
         </div>
         <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Gửi yêu cầu tư vấn</button>
-        <div class="form-success hidden" id="formSuccess">
-          ✅ Cảm ơn bạn! Chúng tôi sẽ liên hệ trong 24 giờ.
+        <div class="form-success hidden" id="formSuccess" role="status">
+          <span aria-hidden="true">✅</span> Cảm ơn bạn! Chúng tôi sẽ liên hệ trong 24 giờ.
         </div>
       </form>
     </div>

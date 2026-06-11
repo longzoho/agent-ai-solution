@@ -60,19 +60,23 @@ if (statNumbers.length) {
 
 // Contact form validation
 const contactForm = document.getElementById('contactForm');
-const formSuccess = document.getElementById('formSuccess');
 
 if (contactForm) {
-  function showError(inputId, errorId, message) {
-    document.getElementById(inputId).style.boxShadow =
-      'inset 4px 4px 8px #e8c0c0, inset -4px -4px 8px #fff0f0';
-    document.getElementById(errorId).textContent = message;
-  }
+  const formSuccess = document.getElementById('formSuccess');
 
-  function clearError(inputId, errorId) {
-    document.getElementById(inputId).style.boxShadow = '';
+  const showError = (inputId, errorId, message) => {
+    const input = document.getElementById(inputId);
+    input.style.boxShadow = 'inset 4px 4px 8px #e8c0c0, inset -4px -4px 8px #fff0f0';
+    input.setAttribute('aria-invalid', 'true');
+    document.getElementById(errorId).textContent = message;
+  };
+
+  const clearError = (inputId, errorId) => {
+    const input = document.getElementById(inputId);
+    input.style.boxShadow = '';
+    input.removeAttribute('aria-invalid');
     document.getElementById(errorId).textContent = '';
-  }
+  };
 
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -92,15 +96,17 @@ if (contactForm) {
     if (!contactInfo) {
       showError('contact-info', 'contactError', 'Vui lòng nhập email hoặc số điện thoại.');
       valid = false;
-    } else if (!/^[\w.+-]+@[\w-]+\.[a-z]{2,}$/i.test(contactInfo) && !/^[0-9\s\-+()]{8,15}$/.test(contactInfo)) {
+    } else if (!/^[\w.+-]+@([\w-]+\.)+[a-z]{2,}$/i.test(contactInfo) && !/^[0-9\s\-+()]{9,15}$/.test(contactInfo)) {
       showError('contact-info', 'contactError', 'Email hoặc số điện thoại không hợp lệ.');
       valid = false;
     }
 
     if (valid) {
       contactForm.reset();
-      formSuccess.classList.remove('hidden');
-      setTimeout(() => formSuccess.classList.add('hidden'), 5000);
+      if (formSuccess) {
+        formSuccess.classList.remove('hidden');
+        setTimeout(() => formSuccess.classList.add('hidden'), 5000);
+      }
     }
   });
 }
