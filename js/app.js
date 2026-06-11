@@ -26,3 +26,33 @@ if (hamburger && navLinks) {
     });
   });
 }
+
+// Counter animation on scroll
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const duration = 1500;
+  const step = target / (duration / 16);
+  let current = 0;
+
+  const tick = () => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current);
+    if (current < target) requestAnimationFrame(tick);
+  };
+
+  requestAnimationFrame(tick);
+}
+
+const statNumbers = document.querySelectorAll('.stat-number');
+if (statNumbers.length) {
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  statNumbers.forEach(el => counterObserver.observe(el));
+}
